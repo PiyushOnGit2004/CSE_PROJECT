@@ -1,0 +1,76 @@
+.nearby-tutor__hero {
+  padding: 80px 0;
+  background: linear-gradient(135deg, #4f46e5 0%, #9333ea 100%);
+  color: #fff;
+  text-align: center;
+}
+
+.nearby-tutor__list {
+  padding: 80px 0;
+}
+
+.tutor__card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tutor__card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.tutor__img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+
+.tutor__content {
+  padding: 25px;
+}
+
+.tutor__role {
+  color: #6c757d;
+  margin-bottom: 8px;
+}
+
+.tutor__location {
+  color: #6c757d;
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+}
+
+.tutor__subjects {
+  color: #444;
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+}
+
+.tutor__rating {
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.tutor__btn {
+  width: 100%;
+  background: #4f46e5;
+  border: none;
+  padding: 12px 0;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 600;
+  transition: background 0.25s ease;
+}
+
+.tutor__btn:hover {
+  background: #3b3a9a;
+}
+
+@media (max-width: 767px) {
+  .tutor__img {
+    height: 220px;
+  }
+}
