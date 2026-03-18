@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Helmet from '../components/Helmet';
+import CommonSection from '../components/CommonSection';
 import { Container, Row, Col, Input } from 'reactstrap';
 import '../styles/nearby-tutor.css';
 import { tutors } from '../data/tutors';
@@ -11,6 +12,7 @@ const NearbyTutor = () => {
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return tutors;
+
     return tutors.filter(t => {
       const haystack = [
         t.name,
@@ -22,77 +24,112 @@ const NearbyTutor = () => {
         .filter(Boolean)
         .join(' ')
         .toLowerCase();
+
       return haystack.includes(q);
     });
   }, [query]);
 
   return (
     <Helmet title="Nearby Tutors">
-      <section className="nearby-tutor__hero">
-        <Container>
-          <Row>
-            <Col lg="12" className="text-center">
-              <h1 className="section__title">Nearby Tutors</h1>
-              <p className="section__description">
-                Browse expert tutors in your area and connect instantly for live sessions.
-              </p>
-            </Col>
-          </Row>
-        </Container>
+
+      <section className="pt-0">
+        <CommonSection title="Nearby Tutors" />
       </section>
 
-      <section className="nearby-tutor__list">
+      <section className="tutor__section pt-0">
         <Container>
-          <Row className="mb-3">
+
+          {/* HEADER */}
+          <Row className="mb-4">
             <Col lg="12">
-              <div className={`nt-search ${query ? 'is-active' : ''}`}>
-                <i className="ri-search-line nt-search__icon"></i>
-                <Input
-                  value={query}
-                  onChange={e => setQuery(e.target.value)}
-                  className="nt-search__input"
-                  placeholder="Search tutors by name, subject, location…"
-                />
-                {query ? (
-                  <button
-                    type="button"
-                    className="nt-search__clear"
-                    onClick={() => setQuery('')}
-                    aria-label="Clear search"
-                  >
-                    <i className="ri-close-line"></i>
-                  </button>
-                ) : null}
-                <span className="nt-search__count">{filtered.length}</span>
+              <div className="tutor__head">
+                <div>
+                  <h2 className="tutor__title">Top Tutors Near You</h2>
+                  <p className="tutor__subtitle">
+                    Find experienced tutors based on subjects, ratings, and location.
+                  </p>
+                </div>
+                <div className="tutor__pill">{filtered.length} tutors</div>
               </div>
             </Col>
           </Row>
+
+          {/* SEARCH */}
+          <Row className="mb-3">
+            <Col lg="12">
+              <div className="tutor-search">
+                <i className="ri-search-line tutor-search__icon"></i>
+                <Input
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  className="tutor-search__input"
+                  placeholder="Search tutors..."
+                />
+                {query && (
+                  <button
+                    className="tutor-search__clear"
+                    onClick={() => setQuery('')}
+                  >
+                    <i className="ri-close-line"></i>
+                  </button>
+                )}
+              </div>
+            </Col>
+          </Row>
+
+          {/* CARDS */}
           <Row>
-            {filtered.map(tutor => (
-              <Col lg="3" md="6" sm="12" key={tutor.id} className="mt-4">
-                <div className="tutor__card">
-                  <img src={tutor.imgUrl} alt={tutor.name} className="tutor__img" />
-                  <div className="tutor__content">
-                    <h5>{tutor.name}</h5>
-                    <p className="tutor__role">{tutor.role}</p>
-                    <p className="tutor__location">{tutor.location}</p>
-                    <p className="tutor__subjects">
-                      <strong>Subjects:</strong> {tutor.subjects.join(', ')}
+            {filtered.map((tutor, idx) => (
+              <Col lg="4" md="6" sm="12" key={tutor.id}>
+                <div
+                  className="tutor__card"
+                  style={{ animationDelay: `${idx * 60}ms` }}
+                >
+                  <div className="tutor__cover">
+                    <img src={tutor.imgUrl} alt={tutor.name} />
+
+                    <div className="tutor__badge">
+                      ★ {tutor.rating}
+                    </div>
+                  </div>
+
+                  <div className="tutor__body">
+                    <h5 className="tutor__name">{tutor.name}</h5>
+
+                    <div className="tutor__meta">
+                      <span>{tutor.role}</span>
+                      <span>{tutor.location}</span>
+                    </div>
+
+                    <p className="tutor__desc">
+                      {tutor.title || 'Experienced tutor'}
                     </p>
-                    <p className="tutor__rating">Rating: {tutor.rating} / 5</p>
-                    <Link to={`/tutor/${tutor.id}`} className="btn tutor__btn">
-                      View Profile
+
+                    <div className="tutor__chips">
+                      {tutor.subjects.slice(0, 3).map(sub => (
+                        <span key={sub} className="tutor__chip">
+                          {sub}
+                        </span>
+                      ))}
+                    </div>
+
+                    <Link to={`/tutor/${tutor.id}`} className="tutor__btn">
+                      View Profile →
                     </Link>
                   </div>
                 </div>
               </Col>
             ))}
-            {filtered.length === 0 ? (
-              <Col lg="12" className="mt-4">
-                <div className="nt-empty">No tutors found. Try a different search.</div>
+
+            {filtered.length === 0 && (
+              <Col lg="12">
+                <div className="tutor__empty">
+                  No tutors found
+                </div>
               </Col>
-            ) : null}
+            )}
           </Row>
+
         </Container>
       </section>
     </Helmet>

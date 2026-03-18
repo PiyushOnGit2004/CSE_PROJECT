@@ -46,10 +46,15 @@ const NAV__MENU = [
     path: '/nearby-tutor',
   },
 
-  {
-    text: 'Contact',
-    path: '/contact',
-  },
+  // {
+  //   text: 'FeedbackForm',
+  //   path: '/feedback-form',
+  // },
+
+  // {
+  //   text: 'Resources',
+  //   path: '/Resources',
+  // },
 ];
 
 const Header = () => {
@@ -137,7 +142,7 @@ const Header = () => {
               className="text-end d-flex align-items-center justify-content-end"
             >
               <Button className="header__btn btn">
-                <Link to="/contact">
+                <Link to="/Courses">
                   <i class="ri-play-circle-line"></i> Start Learning
                 </Link>
               </Button>

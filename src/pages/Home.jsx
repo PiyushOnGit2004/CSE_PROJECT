@@ -38,6 +38,9 @@ const Home = () => {
                 className="w-100"
               />
             </Col>
+            <Link to="/community/ai" className="ai__chat__btn">
+  <i className="ri-chat-1-line"></i>
+</Link>
           </Row>
         </Container>
       </section>

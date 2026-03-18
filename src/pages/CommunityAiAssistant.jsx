@@ -93,7 +93,7 @@ const CommunityAiAssistant = () => {
 
   return (
     <Helmet title="AI Assistant Area">
-      <section className="community__hero">
+      {/* <section className="community__hero">
         <Container>
           <Row>
             <Col lg="12" className="text-center">
@@ -105,7 +105,7 @@ const CommunityAiAssistant = () => {
             </Col>
           </Row>
         </Container>
-      </section>
+      </section> */}
 
       <section className="community__section">
         <Container>

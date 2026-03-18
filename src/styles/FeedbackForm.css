@@ -1,0 +1,52 @@
+/* Form Container Enhancement */
+.feedback__form {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  transition: 0.3s;
+}
+
+/* Input Fields */
+.contact__form input,
+.contact__form textarea {
+  width: 100%;
+  padding: 10px 15px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+/* Focus Effect */
+.contact__form input:focus,
+.contact__form textarea:focus {
+  border-color: #000d6b;
+  outline: none;
+  box-shadow: 0 0 5px rgba(0, 13, 107, 0.2);
+}
+
+/* Hover Effect */
+.contact__form input:hover,
+.contact__form textarea:hover {
+  border-color: #000d6b;
+}
+
+/* Button Styling Enhancement */
+.feedback__btn {
+  background: #000d6b;
+  color: #fff;
+  padding: 10px 25px;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+/* Button Hover */
+.feedback__btn:hover {
+  background: #001bb5;
+}
+
+/* Smooth spacing */
+.contact__form {
+  margin-bottom: 15px;
+}

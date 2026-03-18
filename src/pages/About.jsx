@@ -23,6 +23,7 @@ const About = () => {
       <section>
         <Container>
           <Row>
+
             {/* IMAGE (UPDATED ONLY THIS PART) */}
             <Col lg="6" md="6" sm="12">
               <div className="about__section-img about__img">

@@ -65,3 +65,32 @@ const CartItem = ({ item }) => {
 };
 
 export default CartItem;
+
+
+
+
+// import React from 'react';
+// import { useDispatch } from 'react-redux';
+// import { cartActions } from '../store/cartSlice';
+
+// const CartItem = ({ item }) => {
+//   const dispatch = useDispatch();
+
+//   return (
+//     <div className="cart__item d-flex justify-content-between align-items-center">
+
+//       <div>
+//         <h6>{item.name}</h6>
+//         <p>₹{item.price} x {item.quantity}</p>
+//       </div>
+
+//       <div>
+//         <button onClick={() => dispatch(cartActions.addItem(item))}>+</button>
+//         <button onClick={() => dispatch(cartActions.removeItem(item.id))}>-</button>
+//       </div>
+
+//     </div>
+//   );
+// };
+
+// export default CartItem;

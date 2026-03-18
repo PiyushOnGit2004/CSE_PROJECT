@@ -20,17 +20,25 @@ import CoachingCentres from '../pages/CoachingCentres';
 import CoachingCentreDetails from '../pages/CoachingCentreDetails';
 import SignIn from '../pages/SignIn';
 import SignUp from '../pages/SignUp';
-import Contact from '../pages/Contact';
+import FeedbackForm from '../pages/FeedbackForm';
 import NearbyTutor from '../pages/NearbyTutor';
 import TutorDetails from '../pages/TutorDetails';
 import BookSession from '../pages/BookSession';
 import NotFound from '../pages/NotFound';
+// import Resources from '../components/Resources';
+
+import Courses from '../components/Courses';
+import CourseDetails from '../components/CourseDetails';
 
 const routes = () => {
   return (
     <Routes>
       <Route path="/" element={<Navigate to="/home" />} />
       <Route path="/home" element={<Home />} />
+      {/* <Route path="/resources" element={<Resources />} /> */}
+      <Route path="/courses" element={<Courses />} />
+<Route path="/course/:id" element={<CourseDetails />} />
+
 
       <Route path="/about" element={<About />} />
       <Route path="/courses" element={<Services />} />
@@ -53,7 +61,7 @@ const routes = () => {
       <Route path="/nearby-tutor" element={<NearbyTutor />} />
       <Route path="/signin" element={<SignIn />} />
       <Route path="/signup" element={<SignUp />} />
-      <Route path="/contact" element={<Contact />} />
+      <Route path="/feedback-form" element={<FeedbackForm />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   );
