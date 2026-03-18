@@ -1,0 +1,419 @@
+.coaching__section {
+  padding: 34px 0 60px;
+}
+
+/* Search */
+.coaching-search {
+  max-width: 900px;
+  margin: 0 auto 10px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 18px 45px rgba(2, 6, 23, 0.08);
+  animation: coaching-fade-up 520ms ease both;
+}
+
+.coaching-search__icon {
+  font-size: 18px;
+  color: rgba(15, 23, 42, 0.55);
+  padding-left: 6px;
+}
+
+.coaching-search__input {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  font-weight: 700;
+  color: rgba(15, 23, 42, 0.88);
+}
+
+.coaching-search__input::placeholder {
+  color: rgba(15, 23, 42, 0.5);
+  font-weight: 600;
+}
+
+.coaching-search__clear {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(2, 6, 23, 0.03);
+  display: grid;
+  place-items: center;
+  transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.coaching-search__clear:hover {
+  transform: translateY(-1px);
+  background: rgba(2, 6, 23, 0.06);
+  box-shadow: 0 14px 28px rgba(2, 6, 23, 0.1);
+}
+
+@keyframes coaching-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.coaching__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.coaching__title {
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.coaching__subtitle {
+  margin: 10px 0 0;
+  color: rgba(15, 23, 42, 0.65);
+}
+
+.coaching__pill {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(2, 6, 23, 0.08);
+  background: rgba(2, 6, 23, 0.03);
+  color: rgba(15, 23, 42, 0.75);
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.coaching__card {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 18px 45px rgba(2, 6, 23, 0.08);
+  animation: coaching-fade-up 520ms ease both;
+  will-change: transform;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  height: 100%;
+}
+
+.coaching__card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 26px 60px rgba(2, 6, 23, 0.12);
+  border-color: rgba(249, 168, 38, 0.25);
+}
+
+.coaching__cover {
+  position: relative;
+  height: 190px;
+  overflow: hidden;
+}
+
+.coaching__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.01);
+  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.coaching__card:hover .coaching__cover img {
+  transform: scale(1.06);
+}
+
+.coaching__coverOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(2, 6, 23, 0.05), rgba(2, 6, 23, 0.35));
+  pointer-events: none;
+}
+
+.coaching__badge {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 900;
+}
+
+.coaching__star {
+  color: #f9a826;
+}
+
+.coaching__reviews {
+  color: rgba(255, 255, 255, 0.82);
+  font-weight: 800;
+}
+
+.coaching__body {
+  padding: 16px 16px 18px;
+  display: grid;
+  gap: 10px;
+}
+
+.coaching__name {
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.coaching__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.coaching__tag {
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 900;
+  background: rgba(249, 168, 38, 0.12);
+  border: 1px solid rgba(249, 168, 38, 0.22);
+  color: rgba(161, 98, 7, 0.95);
+}
+
+.coaching__muted {
+  color: rgba(15, 23, 42, 0.62);
+  font-weight: 700;
+}
+
+.coaching__desc {
+  margin: 0;
+  color: rgba(15, 23, 42, 0.78);
+  line-height: 1.55;
+}
+
+.coaching__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.coaching__chips--spaced {
+  margin-top: 10px;
+}
+
+.coaching__chip {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(2, 6, 23, 0.04);
+  border: 1px solid rgba(2, 6, 23, 0.08);
+  color: rgba(15, 23, 42, 0.74);
+  font-weight: 800;
+  font-size: 0.82rem;
+}
+
+.coaching__btn {
+  margin-top: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-weight: 900;
+  border: none;
+  text-decoration: none;
+  background: linear-gradient(135deg, #000d6b 0%, #4f46e5 100%);
+  color: #fff;
+  box-shadow: 0 16px 35px rgba(0, 13, 107, 0.18);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.coaching__btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.03);
+  box-shadow: 0 22px 45px rgba(0, 13, 107, 0.22);
+}
+
+.coaching__btn:active {
+  transform: translateY(0);
+}
+
+/* Details */
+.coaching__detailTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.coaching__backBtn {
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.75);
+  color: rgba(15, 23, 42, 0.88);
+  padding: 9px 12px;
+  border-radius: 999px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.coaching__backBtn:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 14px 28px rgba(2, 6, 23, 0.1);
+}
+
+.coaching__ghostLink {
+  font-weight: 900;
+  text-decoration: none;
+  color: rgba(0, 13, 107, 0.9);
+}
+
+.coaching__detailImage {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.12);
+  animation: coaching-fade-up 520ms ease both;
+}
+
+.coaching__detailImage img {
+  width: 100%;
+  height: 520px;
+  object-fit: cover;
+  display: block;
+}
+
+.coaching__detailBadge {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 900;
+}
+
+.coaching__detailCard {
+  height: 100%;
+  border-radius: 18px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 18px 45px rgba(2, 6, 23, 0.08);
+  padding: 22px;
+  animation: coaching-fade-up 520ms ease both;
+}
+
+.coaching__detailName {
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.coaching__detailDesc {
+  margin: 12px 0 0;
+  color: rgba(15, 23, 42, 0.82);
+  line-height: 1.65;
+}
+
+.coaching__infoGrid {
+  margin-top: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.coaching__infoRow {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(2, 6, 23, 0.03);
+  border: 1px solid rgba(2, 6, 23, 0.06);
+}
+
+.coaching__label {
+  color: rgba(15, 23, 42, 0.7);
+  font-weight: 900;
+}
+
+.coaching__value {
+  color: rgba(15, 23, 42, 0.9);
+  font-weight: 700;
+}
+
+.coaching__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.coaching__btn--primary {
+  background: linear-gradient(135deg, #000d6b 0%, #4f46e5 100%);
+}
+
+.coaching__btn--secondary {
+  background: rgba(2, 6, 23, 0.04);
+  border: 1px solid rgba(2, 6, 23, 0.08);
+  color: rgba(0, 13, 107, 0.9);
+  box-shadow: none;
+}
+
+.coaching__btn--secondary:hover {
+  box-shadow: 0 14px 28px rgba(2, 6, 23, 0.1);
+}
+
+.coaching__empty {
+  padding: 18px;
+  border-radius: 16px;
+  border: 1px dashed rgba(15, 23, 42, 0.18);
+  background: rgba(2, 6, 23, 0.03);
+  color: rgba(15, 23, 42, 0.72);
+}
+
+@media (max-width: 767px) {
+  .coaching__detailImage img {
+    height: 340px;
+  }
+  .coaching__infoRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coaching__card,
+  .coaching__detailImage,
+  .coaching__detailCard {
+    animation: none !important;
+  }
+  .coaching__card,
+  .coaching__btn,
+  .coaching__backBtn {
+    transition: none !important;
+  }
+  .coaching-search,
+  .coaching-search__clear {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+

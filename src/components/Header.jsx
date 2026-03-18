@@ -21,10 +21,10 @@ const NAV__MENU = [
   //   path: '/courses',
   // },
 
-  {
-    text: 'Tutors',
-    path: '/tutors',
-  },
+  // {
+  //   text: 'Tutors',
+  //   path: '/tutors',
+  // },
 
   // {
   //   text: 'Resources',

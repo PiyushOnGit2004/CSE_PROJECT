@@ -13,10 +13,17 @@ import ProductDetails from '../pages/ProductDetails';
 import Checkout from '../pages/Checkout';
 import Blogs from '../pages/Blogs';
 import BlogDetails from '../pages/BlogDetails';
+import CommunityHome from '../pages/CommunityHome';
+import CommunityAiAssistant from '../pages/CommunityAiAssistant';
+import CommunityDoubts from '../pages/CommunityDoubts';
+import CoachingCentres from '../pages/CoachingCentres';
+import CoachingCentreDetails from '../pages/CoachingCentreDetails';
 import SignIn from '../pages/SignIn';
 import SignUp from '../pages/SignUp';
 import Contact from '../pages/Contact';
 import NearbyTutor from '../pages/NearbyTutor';
+import TutorDetails from '../pages/TutorDetails';
+import BookSession from '../pages/BookSession';
 import NotFound from '../pages/NotFound';
 
 const routes = () => {
@@ -32,11 +39,17 @@ const routes = () => {
       <Route path="/car-details/:id" element={<CarBooking />} />
       <Route path="/resources" element={<Products />} />
       <Route path="/product-details/:id" element={<ProductDetails />} />
+      <Route path="/tutor/:id" element={<TutorDetails />} />
+      <Route path="/tutor/:id/book" element={<BookSession />} />
 
       <Route path="/checkout" element={<Checkout />} />
-      <Route path="/community" element={<Blogs />} />
+      <Route path="/community" element={<CommunityHome />} />
+      <Route path="/community/ai" element={<CommunityAiAssistant />} />
+      <Route path="/community/doubts" element={<CommunityDoubts />} />
+      <Route path="/blogs" element={<Blogs />} />
       <Route path="/blog-details/:id" element={<BlogDetails />} />
-      <Route path="/coaching-centre" element={<Services />} />
+      <Route path="/coaching-centre" element={<CoachingCentres />} />
+      <Route path="/coaching-centre/:id" element={<CoachingCentreDetails />} />
       <Route path="/nearby-tutor" element={<NearbyTutor />} />
       <Route path="/signin" element={<SignIn />} />
       <Route path="/signup" element={<SignUp />} />

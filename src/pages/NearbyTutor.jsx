@@ -1,49 +1,31 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Helmet from '../components/Helmet';
-import { Container, Row, Col } from 'reactstrap';
+import { Container, Row, Col, Input } from 'reactstrap';
 import '../styles/nearby-tutor.css';
-
-const tutors = [
-  {
-    id: 't1',
-    name: 'Ayesha Khan',
-    role: 'Math Tutor',
-    location: 'New York, USA',
-    subjects: ['Algebra', 'Calculus', 'Geometry'],
-    rating: 4.8,
-    image: '/assets/img/ava-1.jpg',
-  },
-  {
-    id: 't2',
-    name: 'Rohan Patel',
-    role: 'Physics Mentor',
-    location: 'London, UK',
-    subjects: ['Mechanics', 'Optics', 'Thermodynamics'],
-    rating: 4.7,
-    image: '/assets/img/ava-2.jpg',
-  },
-  {
-    id: 't3',
-    name: 'Sara Mehta',
-    role: 'Coding Instructor',
-    location: 'Toronto, Canada',
-    subjects: ['JavaScript', 'React', 'Python'],
-    rating: 4.9,
-    image: '/assets/img/ava-3.jpg',
-  },
-  {
-    id: 't4',
-    name: 'Kabir Sharma',
-    role: 'English Coach',
-    location: 'Sydney, Australia',
-    subjects: ['Speaking', 'Writing', 'Exam Prep'],
-    rating: 4.6,
-    image: '/assets/img/ava-4.jpg',
-  },
-];
+import { tutors } from '../data/tutors';
 
 const NearbyTutor = () => {
+  const [query, setQuery] = useState('');
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return tutors;
+    return tutors.filter(t => {
+      const haystack = [
+        t.name,
+        t.role,
+        t.title,
+        t.location,
+        ...(t.subjects || []),
+      ]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(q);
+    });
+  }, [query]);
+
   return (
     <Helmet title="Nearby Tutors">
       <section className="nearby-tutor__hero">
@@ -61,11 +43,35 @@ const NearbyTutor = () => {
 
       <section className="nearby-tutor__list">
         <Container>
+          <Row className="mb-3">
+            <Col lg="12">
+              <div className={`nt-search ${query ? 'is-active' : ''}`}>
+                <i className="ri-search-line nt-search__icon"></i>
+                <Input
+                  value={query}
+                  onChange={e => setQuery(e.target.value)}
+                  className="nt-search__input"
+                  placeholder="Search tutors by name, subject, location…"
+                />
+                {query ? (
+                  <button
+                    type="button"
+                    className="nt-search__clear"
+                    onClick={() => setQuery('')}
+                    aria-label="Clear search"
+                  >
+                    <i className="ri-close-line"></i>
+                  </button>
+                ) : null}
+                <span className="nt-search__count">{filtered.length}</span>
+              </div>
+            </Col>
+          </Row>
           <Row>
-            {tutors.map(tutor => (
+            {filtered.map(tutor => (
               <Col lg="3" md="6" sm="12" key={tutor.id} className="mt-4">
                 <div className="tutor__card">
-                  <img src={tutor.image} alt={tutor.name} className="tutor__img" />
+                  <img src={tutor.imgUrl} alt={tutor.name} className="tutor__img" />
                   <div className="tutor__content">
                     <h5>{tutor.name}</h5>
                     <p className="tutor__role">{tutor.role}</p>
@@ -81,6 +87,11 @@ const NearbyTutor = () => {
                 </div>
               </Col>
             ))}
+            {filtered.length === 0 ? (
+              <Col lg="12" className="mt-4">
+                <div className="nt-empty">No tutors found. Try a different search.</div>
+              </Col>
+            ) : null}
           </Row>
         </Container>
       </section>
